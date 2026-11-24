@@ -20,3 +20,10 @@ def test_resample_degenerate_ring_repeats_first_point():
     out = resample_ring(ring, 4)
     assert out.shape == (4, 2)
     assert torch.allclose(out, torch.full((4, 2), 1.0))
+
+
+def test_resample_one_point_ring_repeats_point():
+    ring = torch.tensor([[1.0, 1.0]])
+    out = resample_ring(ring, 4)
+    assert out.shape == (4, 2)
+    assert torch.allclose(out, torch.full((4, 2), 1.0))

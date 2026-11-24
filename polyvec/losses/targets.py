@@ -22,6 +22,8 @@ def dense_residual_targets(
     """
     B, Nc, _ = contour.shape
     res = torch.zeros(B, Nc, 2, device=contour.device, dtype=contour.dtype)
+    if Nc == 0:
+        return res
     for b in range(B):
         n = int(num_verts[b])
         v = verts_gt[b, :n]

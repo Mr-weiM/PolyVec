@@ -1,4 +1,9 @@
-"""Mask2Former-R50 model specification for the building baseline."""
+"""Mask2Former-R50 model specification for the building baseline.
+
+Adapted from mmdet 3.3.0's Mask2Former-R50 configuration and the GCP
+configuration (both Apache-2.0); modified for the single-class building
+baseline.
+"""
 
 from __future__ import annotations
 

@@ -46,3 +46,11 @@ def test_nonfinite_contour_is_sanitized():
     ]])
     out = dense_residual_targets(verts, num, contour)
     assert torch.isfinite(out).all()
+
+
+def test_empty_contour_returns_zeros():
+    verts = torch.zeros(1, 5, 2)
+    num = torch.tensor([4])
+    contour = torch.zeros(1, 0, 2)
+    out = dense_residual_targets(verts, num, contour)
+    assert out.shape == (1, 0, 2)

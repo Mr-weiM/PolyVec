@@ -1,6 +1,7 @@
 # Reproducing the baseline
 
-This is a code-only release. No pretrained weights are included, and exact
+This is a code-only release. No model weights are distributed. The ResNet-50
+backbone initializes from torchvision ImageNet weights at runtime, and exact
 numerical reproduction of the paper is not claimed.
 
 ## 1. Install
@@ -22,7 +23,20 @@ pytest -q
 Follow [`data.md`](data.md). Set `POLYVEC_DATA_ROOT` for CrowdAI and
 `POLYVEC_WHU_ROOT` for WHU-Mix.
 
-## 3. Train
+## 3. Smoke train (requires mmcv/mmdet)
+
+Before training on the real data, run the synthetic 2-iteration smoke:
+
+```bash
+python tools/smoke_train.py --work-dir work_dirs/smoke
+```
+
+This writes a tiny two-image COCO dataset under a temporary directory, builds
+`Mask2Former-R50` with one query, runs one epoch (two iterations), and
+validates on the same two images. It is the fastest check that the mmdet
+environment, data pipeline, model, and evaluator are wired correctly.
+
+## 4. Train
 
 CrowdAI:
 
@@ -40,7 +54,7 @@ python tools/train.py \
     --work-dir work_dirs/whu --amp
 ```
 
-## 4. Evaluate
+## 5. Evaluate
 
 ```bash
 python tools/test.py \

@@ -73,8 +73,8 @@ val_dataloader = dict(
     dataset=dict(
         type=dataset_type,
         data_root=data_root,
-        ann_file="test1/test-1.json",
-        data_prefix=dict(img="test1/image"),
+        ann_file="val/val.json",
+        data_prefix=dict(img="val/image"),
         pipeline=test_pipeline,
         test_mode=True,
         backend_args=backend_args,
@@ -100,9 +100,14 @@ test_dataloader = dict(
 
 val_evaluator = dict(
     type="CocoMetric",
-    ann_file=os.path.join(data_root, "test1/test-1.json"),
+    ann_file=os.path.join(data_root, "val/val.json"),
     metric=["segm"],
     backend_args=backend_args,
 )
 
-test_evaluator = val_evaluator
+test_evaluator = dict(
+    type="CocoMetric",
+    ann_file=os.path.join(data_root, "test1/test-1.json"),
+    metric=["segm"],
+    backend_args=backend_args,
+)

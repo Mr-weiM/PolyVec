@@ -13,9 +13,12 @@ Generate a 1,200-image CrowdAI holdout, excluding val-small IDs:
 ```bash
 python tools/prepare_data.py --dataset crowdai \
     --ann-file /path/to/val/annotation.json \
-    --exclude /path/to/val_small_ids.json \
+    --exclude-ann /path/to/val/annotation-small.json \
     --num-images 1200 --seed 0 --out splits/crowdai_holdout.json
 ```
+
+`--exclude-ann` (or `--exclude` with an `image_ids` JSON) is required for a
+CrowdAI holdout, so the generated IDs are disjoint from val-small.
 
 Generate a 900-image WHU-Mix validation split:
 

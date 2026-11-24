@@ -10,20 +10,20 @@ from pycocotools import mask as mask_utils
 from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 
-_KEYS = (
-    "AP",
-    "AP50",
-    "AP75",
-    "APs",
-    "APm",
-    "APl",
-    "AR",
-    "AR50",
-    "AR75",
-    "ARs",
-    "ARm",
-    "ARl",
-)
+_STAT_KEYS = {
+    "AP": 0,
+    "AP50": 1,
+    "AP75": 2,
+    "APs": 3,
+    "APm": 4,
+    "APl": 5,
+    "AR1": 6,
+    "AR10": 7,
+    "AR100": 8,
+    "ARs": 9,
+    "ARm": 10,
+    "ARl": 11,
+}
 
 
 def _polygons_to_rle(predictions: list[dict], coco: COCO) -> list[dict]:
@@ -51,7 +51,7 @@ def evaluate_mask_ap(gt_json: str, pred_json: str) -> dict[str, float]:
     with open(pred_json) as f:
         predictions = json.load(f)
     if not predictions:
-        return {key: 0.0 for key in _KEYS}
+        return {key: 0.0 for key in _STAT_KEYS}
 
     with contextlib.redirect_stdout(io.StringIO()):
         coco = COCO(gt_json)
@@ -62,4 +62,7 @@ def evaluate_mask_ap(gt_json: str, pred_json: str) -> dict[str, float]:
         evaluator.accumulate()
         evaluator.summarize()
 
-    return {key: float(value) for key, value in zip(_KEYS, evaluator.stats)}
+    return {
+        key: float(evaluator.stats[index])
+        for key, index in _STAT_KEYS.items()
+    }

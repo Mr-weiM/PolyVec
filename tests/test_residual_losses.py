@@ -84,3 +84,11 @@ def test_gradients_flow():
     out["total"].backward()
     assert delta.grad is not None
     assert pred.grad is not None
+
+
+def test_chamfer_empty_prediction_with_gt_is_zero():
+    gt = torch.tensor(
+        [[[0.0, 0.0], [10.0, 0.0], [10.0, 10.0], [0.0, 10.0]]]
+    )
+    loss = chamfer_loss(torch.zeros(1, 0, 2), gt, torch.tensor([4]))
+    assert torch.isclose(loss, torch.tensor(0.0))

@@ -18,8 +18,17 @@ from shapely.geometry import Polygon
 def polygon_iou(pred: np.ndarray, gt: np.ndarray) -> float:
     """Vector IoU of two polygons; invalid/degenerate inputs return 0."""
     try:
-        p = Polygon(np.asarray(pred, dtype=np.float64)).buffer(0.0)
-        g = Polygon(np.asarray(gt, dtype=np.float64)).buffer(0.0)
+        pred = np.asarray(pred, dtype=np.float64)
+        gt = np.asarray(gt, dtype=np.float64)
+        if (
+            pred.size == 0
+            or gt.size == 0
+            or not np.isfinite(pred).all()
+            or not np.isfinite(gt).all()
+        ):
+            return 0.0
+        p = Polygon(pred).buffer(0.0)
+        g = Polygon(gt).buffer(0.0)
         if p.is_empty or g.is_empty or p.area <= 0 or g.area <= 0:
             return 0.0
         union = p.union(g).area
@@ -35,6 +44,10 @@ def sample_boundary(
 ) -> np.ndarray:
     """Uniform arc-length resample of an open ring (N, 2)."""
     ring = np.asarray(ring, dtype=np.float64)
+    if ring.ndim != 2 or ring.shape[0] == 0 or ring.shape[1] != 2:
+        return np.empty((0, 2), dtype=np.float64)
+    if not np.isfinite(ring).all():
+        return np.empty((0, 2), dtype=np.float64)
     if ring.shape[0] < 3:
         return ring
     closed = np.concatenate([ring, ring[:1]], axis=0)
@@ -56,6 +69,8 @@ def polis(pred: np.ndarray, gt: np.ndarray, spacing: float = 0.25) -> float:
     """PoLiS distance in pixels; lower is better."""
     sp = sample_boundary(pred, spacing)
     sq = sample_boundary(gt, spacing)
+    if sp.size == 0 or sq.size == 0:
+        return 0.0
     d = np.linalg.norm(sp[:, None, :] - sq[None, :, :], axis=-1)
     p2q = np.mean(d.min(axis=1) ** 2)
     q2p = np.mean(d.min(axis=0) ** 2)
@@ -93,7 +108,14 @@ def mta(pred: np.ndarray, gt: np.ndarray, sampling: float = 2.0) -> float:
 def _rasterize(polys: list[np.ndarray], shape: tuple[int, int]) -> np.ndarray:
     mask = np.zeros(shape, dtype=np.uint8)
     for poly in polys:
-        pts = np.round(np.asarray(poly, dtype=np.float64)).astype(np.int32)
+        pts = np.asarray(poly, dtype=np.float64)
+        if pts.ndim != 2 or pts.shape[0] < 3 or pts.shape[1] != 2:
+            continue
+        if not np.isfinite(pts).all():
+            continue
+        if len(np.unique(pts, axis=0)) < 3:
+            continue
+        pts = np.round(pts).astype(np.int32)
         cv2.fillPoly(mask, [pts.reshape(-1, 1, 2)], 1)
     return mask.astype(bool)
 

@@ -17,7 +17,7 @@ def resample_ring(closed_ring: torch.Tensor, n: int) -> torch.Tensor:
     lens = seg.norm(dim=-1)  # (N-1,)
     total = lens.sum()
     if total <= 1e-8:
-        return pts[:1].repeat(n, 1)
+        return closed_ring[:1].repeat(n, 1)
     dtype, device = pts.dtype, pts.device
     cum = torch.cat(
         [torch.zeros(1, dtype=dtype, device=device), torch.cumsum(lens, 0)]

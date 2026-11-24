@@ -57,3 +57,23 @@ def test_self_intersecting_prediction_does_not_raise():
     bowtie = np.array([[0, 0], [10, 10], [10, 0], [0, 10]], dtype=np.float64)
     value = polygon_iou(bowtie, SQUARE)
     assert 0.0 <= value <= 1.0
+
+
+def test_empty_prediction_is_finite():
+    empty = np.empty((0, 2), dtype=np.float64)
+    assert polygon_iou(empty, SQUARE) == 0.0
+    assert polis(empty, SQUARE) == 0.0
+    assert mta(empty, SQUARE) == 0.0
+
+
+def test_nonfinite_prediction_is_finite():
+    bad = np.array([[np.nan, 0], [10, 0], [10, 10], [0, 10]], dtype=np.float64)
+    assert polygon_iou(bad, SQUARE) == 0.0
+    assert polis(bad, SQUARE) == 0.0
+    assert mta(bad, SQUARE) == 0.0
+
+
+def test_ciou_degenerate_prediction_is_finite():
+    degenerate = np.array([[0, 0], [0, 0], [0, 0]], dtype=np.float64)
+    iou, c_iou, ps = ciou([degenerate], [SQUARE], [1.0], (100, 100))
+    assert np.isfinite([iou, c_iou, ps]).all()

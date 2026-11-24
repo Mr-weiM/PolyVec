@@ -11,7 +11,8 @@ python tools/test.py \
 
 `--out-dir` sets `outfile_prefix` on every evaluator, so the COCO prediction
 JSON is written under that directory. The `CocoMetric` reports mask AP, AP50,
-AP75, and AR.
+AP75, and the AR statistics; `evaluation/mask_ap.py` returns the 12 standard
+COCO statistics including AR1/AR10/AR100.
 
 Dry-run (no data or checkpoint needed):
 
@@ -35,5 +36,10 @@ paper:
 `evaluation/mask_ap.py` provides `evaluate_mask_ap(gt_json, pred_json)`, which
 accepts polygon or RLE predictions and returns the 12 standard COCO mask
 statistics.
+
+Phase 1's `tools/test.py` reports mask AP. The polygon metric functions are a
+library for polygon-output methods; the Mask2Former baseline emits masks, so
+the CLI does not compute them automatically. Phase 2 wires them into the full
+PolyVec pipeline.
 
 See [`evaluation.md`](evaluation.md) for definitions and the protocol note.

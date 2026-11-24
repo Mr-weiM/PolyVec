@@ -3,8 +3,9 @@
 ## Detection metrics
 
 `evaluation/mask_ap.py` runs standard pycocotools `COCOeval` with `segm` masks.
-It reports AP, AP50, AP75, APs, APm, APl, AR, AR50, AR75, ARs, ARm, and ARl.
-Predictions are matched at IoU thresholds 0.50:0.05:0.95 with maxDets=100.
+It reports the standard COCO statistics: AP, AP50, AP75, APs, APm, APl, AR1,
+AR10, AR100, ARs, ARm, and ARl. Predictions are matched at IoU thresholds
+0.50:0.05:0.95; AR1/AR10/AR100 are average recall at maxDets 1/10/100.
 
 ## Geometry metrics
 

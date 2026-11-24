@@ -34,14 +34,17 @@ data/WHU-Mix/
 ├── train/
 │   ├── train.json
 │   └── image/
+├── val/
+│   ├── val.json
+│   └── image/
 └── test1/
     ├── test-1.json
     └── image/
 ```
 
-The baseline config uses `test1` for validation/testing. Change the
-`ann_file`/`data_prefix` entries in `configs/_base_/whu_mix.py` to evaluate
-`test2` instead.
+The baseline uses `val/val.json` for validation and `test1` for testing.
+Change the `ann_file`/`data_prefix` entries in
+`configs/_base_/whu_mix.py` to evaluate `test2` instead.
 
 ## Splits
 
@@ -51,13 +54,17 @@ and WHU-Mix validation splits are generated deterministically:
 ```bash
 python tools/prepare_data.py --dataset crowdai \
     --ann-file /path/to/val/annotation.json \
-    --exclude /path/to/val_small_ids.json \
+    --exclude-ann /path/to/val/annotation-small.json \
     --num-images 1200 --seed 0 --out splits/crowdai_holdout.json
 
 python tools/prepare_data.py --dataset whu \
     --ann-file /path/to/train/train.json \
     --num-images 900 --seed 0 --out splits/whu_val_900.json
 ```
+
+For CrowdAI, `--exclude` (a JSON with an `image_ids` list) or `--exclude-ann`
+(the official val-small COCO annotation) is required, so the holdout is
+disjoint from val-small.
 
 If the authors' exact `annotation-holdout1200.json` is available, use its image
 IDs and label the file as the paper split. Otherwise the generated file is a

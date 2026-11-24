@@ -22,6 +22,9 @@ def test_whu_config_values():
     assert cfg.model.data_preprocessor.bgr_to_rgb is True
     assert cfg.train_dataloader.dataset.type == "WHUMixVectorDataset"
     assert cfg.train_dataloader.batch_size == 8
+    assert cfg.val_dataloader.dataset.ann_file == "val/val.json"
+    assert cfg.test_dataloader.dataset.ann_file == "test1/test-1.json"
+    assert cfg.val_evaluator.ann_file.endswith("val/val.json")
 
 
 def test_model_spec():

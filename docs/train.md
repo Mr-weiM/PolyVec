@@ -39,6 +39,15 @@ python tools/train.py \
     --config configs/crowdai/mask2former_r50_q100_320_100e.py --dry-run
 ```
 
+## Smoke train
+
+In an mmdet environment, run the two-iteration synthetic smoke before touching
+the real data:
+
+```bash
+python tools/smoke_train.py --work-dir work_dirs/smoke
+```
+
 ## Resuming
 
 ```bash
@@ -49,8 +58,9 @@ python tools/train.py \
 
 ## Notes
 
-- No pretrained weights are included; the baseline trains the front-end from
-  scratch.
+- No model weights are distributed. The ResNet-50 backbone is initialized from
+  torchvision ImageNet weights at runtime; the front-end and PolyVec head are
+  then trained. An offline run needs the torchvision weights pre-cached.
 - Config loading uses `Config.fromfile(..., lazy_import=False)` because the
   configs import `frontend.model`. The CLI handles this for you.
 - Both configs set `bgr_to_rgb=True`; do not inherit a base value of `False`.

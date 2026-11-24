@@ -35,3 +35,27 @@ def test_whu_split_is_deterministic_and_partitions(tmp_path):
     assert val == make_whu_val_split(ann, num_val=3, seed=0)[0]
     assert set(val).isdisjoint(rest)
     assert set(val) | set(rest) == set(range(1, 11))
+
+
+def test_cli_exclude_ann_keeps_holdout_disjoint(tmp_path):
+    from tools.prepare_data import main
+
+    train = _ann(tmp_path)
+    val = {
+        "images": [{"id": i, "file_name": f"{i}.png", "height": 10, "width": 10}
+                   for i in range(1, 6)],
+        "annotations": [],
+        "categories": [{"id": 1, "name": "building"}],
+    }
+    val_path = tmp_path / "val.json"
+    val_path.write_text(json.dumps(val))
+    out = tmp_path / "holdout.json"
+
+    code = main([
+        "--dataset", "crowdai", "--ann-file", train,
+        "--exclude-ann", str(val_path),
+        "--num-images", "5", "--seed", "0", "--out", str(out),
+    ])
+    assert code == 0
+    ids = json.loads(out.read_text())["image_ids"]
+    assert set(ids).isdisjoint(set(range(1, 6)))

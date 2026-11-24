@@ -69,6 +69,8 @@ def chamfer_loss(
             continue
         pred = pred_verts[b]
         gt = gt_verts[b, :n]
+        if pred.numel() == 0:
+            continue
         if not torch.isfinite(pred).all() or not torch.isfinite(gt).all():
             continue
         total = total + chamfer_dist(pred, gt)

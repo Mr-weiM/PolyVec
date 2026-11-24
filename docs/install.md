@@ -2,7 +2,8 @@
 
 ## Python
 
-Use Python 3.10 (3.11 is also supported by the code and tests).
+Use Python 3.10 (the pinned environment). The non-mmdet tests also run on
+Python 3.11.
 
 ```bash
 python -m venv .venv
@@ -11,12 +12,17 @@ source .venv/bin/activate
 pip install -e .
 ```
 
+`pip install -e .` installs torch, torchvision, mmengine, numpy, shapely,
+opencv-python-headless, and pycocotools. It does **not** install mmcv/mmdet,
+which are environment-specific and installed below.
+
 ## mmcv and mmdet
 
-The baseline uses upstream mmdet's `Mask2Former`. Install mmcv 2.1.0 for your
-CUDA/PyTorch combination, then mmdet:
+The baseline uses upstream mmdet's `Mask2Former`. Install openmim first, then
+mmcv 2.1.0 for your CUDA/PyTorch combination, then mmdet:
 
 ```bash
+pip install openmim
 mim install mmcv==2.1.0
 pip install mmdet==3.3.0
 ```
@@ -25,9 +31,13 @@ For a CPU-only environment, `pip install mmcv==2.1.0` may build from source and
 take a while. The non-mmdet tests do not need mmcv/mmdet:
 
 ```bash
-pip install pytest numpy<2 shapely opencv-python-headless pycocotools
+pip install -e .
 pytest -q -m "not mmdet"
 ```
+
+The complete pinned environment is also in `requirements.txt`
+(`pip install -r requirements.txt`; mmcv may build from source) and
+`environment.yml` (`conda env create -f environment.yml`).
 
 ## Important: channel order
 
@@ -38,7 +48,7 @@ you know the front-end was trained with BGR inputs.
 
 ## Verified versions
 
-- Python 3.10 / 3.11
+- Python 3.10 (required); non-mmdet tests also run on 3.11
 - torch 2.1.2 (the pinned requirement), torchvision 0.16.2
 - mmengine 0.10.7
 - mmcv 2.1.0

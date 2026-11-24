@@ -1,4 +1,8 @@
-"""Standard Mask2Former loss terms used by the building baseline."""
+"""Standard Mask2Former loss terms used by the building baseline.
+
+Follows mmdet's Mask2Former loss composition (Apache-2.0); implemented as pure
+functions for release and testing.
+"""
 
 from __future__ import annotations
 

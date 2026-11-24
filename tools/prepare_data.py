@@ -51,7 +51,20 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--num-images", type=int, default=1200)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument(
-        "--exclude", default=None, help="JSON with an image_ids list to exclude."
+        "--exclude",
+        default=None,
+        help="JSON with an image_ids list to exclude.",
+    )
+    parser.add_argument(
+        "--exclude-ann",
+        default=None,
+        help="COCO annotation JSON whose image IDs must be excluded "
+        "(for example the official val-small annotation).",
+    )
+    parser.epilog = (
+        "CrowdAI: https://www.aicrowd.com/challenges/mapping-challenge | "
+        "WHU-Mix: http://gpcv.whu.edu.cn/data/whu-mix%20(vector)/"
+        "whu_mix(vector).html"
     )
     return parser
 
@@ -63,6 +76,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.exclude:
             with open(args.exclude) as f:
                 exclude = set(json.load(f).get("image_ids", []))
+        if args.exclude_ann:
+            exclude.update(_image_ids(args.exclude_ann))
+        if not exclude:
+            raise SystemExit(
+                "--exclude or --exclude-ann is required for a CrowdAI "
+                "holdout split"
+            )
         ids = make_holdout_split(
             args.ann_file, args.num_images, args.seed, exclude
         )

@@ -45,3 +45,27 @@ def test_rle_segmentation_is_skipped():
     ann = [{"id": 1, "category_id": 1, "iscrowd": 1,
             "area": 100.0, "segmentation": {"counts": "...", "size": [100, 100]}}]
     assert parse_crowdai_instances(IMG, ann) == []
+
+
+def test_out_of_image_polygon_is_skipped():
+    ann = [{"id": 1, "category_id": 1, "iscrowd": 0, "area": 100.0,
+            "segmentation": [[150, 10, 160, 10, 160, 20, 150, 20]]}]
+    assert parse_crowdai_instances(IMG, ann) == []
+
+
+def test_nan_polygon_is_skipped():
+    ann = [{"id": 1, "category_id": 1, "iscrowd": 0, "area": 100.0,
+            "segmentation": [[float("nan"), 10, 20, 10, 20, 20, 10, 20]]}]
+    assert parse_crowdai_instances(IMG, ann) == []
+
+
+def test_odd_length_polygon_is_skipped():
+    ann = [{"id": 1, "category_id": 1, "iscrowd": 0, "area": 100.0,
+            "segmentation": [[10, 10, 20, 10, 20]]}]
+    assert parse_crowdai_instances(IMG, ann) == []
+
+
+def test_list_of_rle_dicts_is_skipped():
+    ann = [{"id": 1, "category_id": 1, "iscrowd": 1, "area": 100.0,
+            "segmentation": [{"counts": "...", "size": [100, 100]}]}]
+    assert parse_crowdai_instances(IMG, ann) == []

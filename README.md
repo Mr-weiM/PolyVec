@@ -3,8 +3,9 @@
 Standalone Mask2Former-R50 building-mask baseline, PolyVec loss functions, and
 evaluation tools for building polygonization from remote sensing imagery.
 
-This is a **code-only** release. No pretrained weights are included. Exact
-numerical reproduction of the paper is **not** claimed.
+This is a **code-only** release. No pretrained weights are distributed. The
+ResNet-50 backbone initializes from torchvision ImageNet weights at runtime.
+Exact numerical reproduction of the paper is **not** claimed.
 
 ## Phase 1 (this release)
 
@@ -27,6 +28,7 @@ mmcv/mmdet notes. The short version:
 
 ```bash
 pip install -e .
+pip install openmim
 mim install mmcv==2.1.0
 pip install mmdet==3.3.0
 ```
