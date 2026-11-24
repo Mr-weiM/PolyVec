@@ -1,0 +1,10 @@
+torch==2.1.2
+torchvision==0.16.2
+numpy<2
+mmengine==0.10.7
+mmcv==2.1.0
+mmdet==3.3.0
+shapely>=2.0
+opencv-python-headless<5
+pycocotools>=2.0.6
+pytest>=7.4

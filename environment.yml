@@ -1,0 +1,15 @@
+name: polyvec
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch=2.1.2
+  - torchvision=0.16.2
+  - numpy=1.26
+  - shapely>=2.0
+  - opencv
+  - pycocotools
+  - pytest>=7.4
+  - pip
+  # mmcv 2.1.0 and mmdet 3.3.0: see docs/install.md

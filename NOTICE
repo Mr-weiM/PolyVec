@@ -1,0 +1,8 @@
+PolyVec
+Copyright 2026 The PolyVec authors
+
+This product includes software developed by the OpenMMLab project
+(https://github.com/open-mmlab/mmdetection), licensed under Apache-2.0.
+The front-end protocol is informed by GCP
+(https://github.com/zhu-xlab/GCP), licensed under Apache-2.0.
+No GCP source code or model weights are included in this repository.

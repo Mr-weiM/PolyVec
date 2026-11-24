@@ -1,0 +1,14 @@
+data/
+work_dirs/
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.pyc
+__pycache__/
+.pytest_cache/
+.idea/
+.claude/
+*.egg-info/
+dist/
+build/
