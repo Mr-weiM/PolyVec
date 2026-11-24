@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the PolyVec paper when using this code."
+title: "PolyVec: Contour-Anchored Residual Field for Building Polygonization From Remote Sensing"
+type: software
+version: 0.1.0
+date-released: 2026-11-24
+license: Apache-2.0
+authors:
+  - family-names: "PolyVec authors"
+    # Replace with the final paper author list before publishing.
