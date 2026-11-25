@@ -3,9 +3,6 @@
 Standalone Mask2Former-R50 building-mask baseline, PolyVec loss functions, and
 evaluation tools for building polygonization from remote sensing imagery.
 
-This is a **code-only** release. No pretrained weights are distributed. The
-ResNet-50 backbone initializes from torchvision ImageNet weights at runtime.
-Exact numerical reproduction of the paper is **not** claimed.
 
 ## Phase 1 (this release)
 
@@ -49,11 +46,7 @@ python tools/train.py \
 See [`docs/data.md`](docs/data.md), [`docs/train.md`](docs/train.md), and
 [`docs/evaluate.md`](docs/evaluate.md).
 
-## Data and weights
 
-The CrowdAI and WHU-Mix datasets are not redistributed; download them from their
-official providers. No model weights are distributed in this repository. See
-[`docs/data.md`](docs/data.md) and [`docs/release_roadmap.md`](docs/release_roadmap.md).
 
 ## Evaluation protocol
 
@@ -62,12 +55,4 @@ fork (`COCOevalBuilding`). This release uses standard pycocotools mask AP plus a
 clean-room implementation of the polygon metrics, so values may differ slightly.
 See [`docs/evaluation.md`](docs/evaluation.md).
 
-## Citation
 
-See [`CITATION.cff`](CITATION.cff). Replace the placeholder author entry with the
-final paper author list before publishing.
-
-## License
-
-Apache-2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The front-end
-protocol is informed by GCP; no GCP source code or weights are included.
