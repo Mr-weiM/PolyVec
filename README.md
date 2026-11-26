@@ -45,14 +45,3 @@ python tools/train.py \
 
 See [`docs/data.md`](docs/data.md), [`docs/train.md`](docs/train.md), and
 [`docs/evaluate.md`](docs/evaluate.md).
-
-
-
-## Evaluation protocol
-
-The authors' internal numbers were produced with a custom evaluator in the GCP
-fork (`COCOevalBuilding`). This release uses standard pycocotools mask AP plus a
-clean-room implementation of the polygon metrics, so values may differ slightly.
-See [`docs/evaluation.md`](docs/evaluation.md).
-
-
